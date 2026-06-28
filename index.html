@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raw Weather</title>
+    <!-- Thick, expressive fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Premium Icons: Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Meta tags for SEO & Polish -->
+    <meta name="description" content="A handcrafted rough weather application">
+    <meta name="theme-color" content="#ece9e0">
+</head>
+<body>
+
+    <main class="app-container">
+        
+        <header class="header">
+            <h1 class="logo">WEATHER<br/>REPORT</h1>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="ENTER CITY..." autocomplete="off">
+                <button id="search-btn" class="search-btn" aria-label="Search weather">GO</button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Wrapper -->
+        <div id="content-wrapper">
+            <!-- Initial State -->
+            <div id="init-message" class="state-message">
+                WAITING FOR <br/>LOCATION...
+            </div>
+
+            <!-- Loading State -->
+            <div id="loader" class="state-message hidden">
+                <div class="spinner"></div>
+                FETCHING DATA...
+            </div>
+
+            <!-- Error State -->
+            <div id="error-message" class="state-message error-box hidden">
+                <span>ERROR: CITY NOT FOUND.</span>
+            </div>
+
+            <!-- Weather Display Component -->
+            <article id="weather-content" class="weather-content hidden">
+                <section class="main-weather-card" id="main-card">
+                    <div class="card-header">
+                        <span id="location">----</span>
+                        <span id="date">--/--/--</span>
+                    </div>
+                    
+                    <div class="temp-section">
+                        <div class="temp-left">
+                            <h2 id="temp">--</h2>
+                            <span class="deg">°C</span>
+                        </div>
+                        <div class="icon-right">
+                            <i id="weather-icon" class="ph ph-sun weather-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="desc-footer">
+                        <span id="desc" class="weather-desc">----</span>
+                        <span class="high-low">H: <span id="temp-high">-°</span> / L: <span id="temp-low">-°</span></span>
+                    </div>
+                </section>
+
+                <section class="details-grid">
+                    <div class="detail-card">
+                        <h4 class="detail-label">FEELS LIKE</h4>
+                        <div class="detail-val" id="feels-like">--°</div>
+                    </div>
+                    <div class="detail-card bg-pattern">
+                        <h4 class="detail-label">WIND</h4>
+                        <div class="detail-val" id="wind">-- km/h</div>
+                    </div>
+                    <div class="detail-card">
+                        <h4 class="detail-label">HUMIDITY</h4>
+                        <div class="detail-val" id="humidity">--%</div>
+                    </div>
+                    <div class="detail-card bg-dark">
+                        <h4 class="detail-label">PRESSURE</h4>
+                        <div class="detail-val" id="pressure">-- hPa</div>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
